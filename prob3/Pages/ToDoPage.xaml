@@ -1,0 +1,60 @@
+﻿<Page x:Class="prob3.Pages.ToDoPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:prob3.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800" Loaded="Page_Loaded"
+      Title="ToDoPage">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="77*"/>
+            <RowDefinition Height="373*"/>
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal"  Grid.Row="0" >
+            <Button x:Name="btnExit" Content="Выход" Click="btnExit_Click" Width="75" FontSize="10"/>
+            <ComboBox x:Name="CmbVozr" SelectionChanged="CmbVozr_SelectionChanged">
+                <ComboBoxItem Content="По умолчанию"/>
+                <ComboBoxItem Content="По возрастанию"/>
+                <ComboBoxItem Content="По убыванию"/>
+            </ComboBox>
+            <ComboBox x:Name="CmbDis" SelectionChanged="CmbDis_SelectionChanged">
+                <ComboBoxItem Content="все"/>
+                <ComboBoxItem Content="ОТ 0% ДО 5%"/>
+                <ComboBoxItem Content="ОТ 5% ДО 15%"/>
+                <ComboBoxItem Content="ОТ 15% ДО 30%"/>
+                <ComboBoxItem Content="ОТ 30% ДО 70%"/>
+                <ComboBoxItem Content="ОТ 70% ДО 100%"/>
+            </ComboBox>
+            <TextBlock Text="ПОИСК"/>
+            <TextBox  x:Name="txtSerch" TextChanged="txtSerch_TextChanged"/>
+            <Button x:Name="btnAdd" Content="Добавить" Click="btnAdd_Click"/>
+            <Button x:Name="btnEdit" Content="Редактировать" Click="btnEdit_Click"/>
+            <Button x:Name="btnDel" Content="Удалить" Click="btnDel_Click"/>
+        </StackPanel>
+        <ListView x:Name="LstData" Grid.Row="1" SelectionChanged="LstData_SelectionChanged"   ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListView.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel Orientation="Horizontal" HorizontalAlignment="Center"/>
+                </ItemsPanelTemplate>
+            </ListView.ItemsPanel>
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Border  BorderThickness="1" Margin="10" Width="370" Background="{Binding Bak}">
+                        <StackPanel Orientation="Vertical">
+                            <Image Source="{Binding FullPhotoPath}" Width="100" Height="100" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <TextBlock Text="{Binding Title}" TextWrapping="Wrap"/>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding Cost}" TextDecorations="Strikethrough" Visibility="{Binding Vis}"/>
+                                <TextBlock Text="{Binding FullCost}"/>
+                                <TextBlock Text="{Binding Duration}"/>
+                            </StackPanel>
+                            <TextBlock Text="{Binding Disc}" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>
